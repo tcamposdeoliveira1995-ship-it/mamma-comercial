@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { @apply text-mm-text; }
+}
+
+@layer components {
+  .mm-card {
+    @apply bg-white border border-mm-border rounded-xl p-5;
+  }
+  .mm-btn-primary {
+    @apply bg-mm-gold hover:bg-mm-gold-dk text-white font-medium px-5 py-2.5 rounded-lg transition-colors;
+  }
+  .mm-btn-secondary {
+    @apply border border-mm-border bg-white hover:bg-mm-bg1 text-mm-text font-medium px-5 py-2.5 rounded-lg transition-colors;
+  }
+  .mm-input {
+    @apply w-full border border-mm-border rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-mm-gold/40 focus:border-mm-gold transition-colors;
+  }
+  .mm-label {
+    @apply block text-xs font-medium text-mm-text/70 mb-1;
+  }
+  .mm-section-title {
+    @apply text-xs font-semibold tracking-widest text-mm-gold-dk uppercase mb-3 pb-2 border-b border-mm-border;
+  }
+}
