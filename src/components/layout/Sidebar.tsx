@@ -61,7 +61,7 @@ export default function Sidebar({ perfil, nome }: SidebarProps) {
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 overflow-y-auto py-2 px-3">
+      <nav className="flex-1 overflow-y-auto py-2 px-3 pb-4">
         {itensVisiveis.map(item => {
           if (item.external) {
             return (

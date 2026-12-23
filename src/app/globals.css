@@ -24,6 +24,14 @@
   ::-webkit-scrollbar-thumb:hover {
     background-color: #A8A4A0;
   }
+  ::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
 }
 
 @layer components {
