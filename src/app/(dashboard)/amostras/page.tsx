@@ -95,19 +95,19 @@ export default function AmostrasPage() {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
 
-    const { data: perfil } = await supabase.from('perfis').select('nome').eq('id', user.id).single()
+    const { data: perfil } = await supabase.from('perfis').select('nome, email').eq('id', user.id).single()
 
     const payload = { ...form, representante_id: user.id }
     await supabase.from('amostras').insert(payload)
 
     try {
-      await fetch('/api/telegram-amostra', {
+      await fetch('/api/notificar-amostra', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ record: { ...payload, representante_nome: perfil?.nome ?? '—' } }),
+        body: JSON.stringify({ record: { ...payload, representante_nome: perfil?.nome ?? '—', representante_email: perfil?.email } }),
       })
     } catch (err) {
-      console.error('Telegram error:', err)
+      console.error('Erro ao notificar via WhatsApp:', err)
     }
 
     setSalvando(false)
@@ -246,14 +246,15 @@ export default function AmostrasPage() {
 
     if (activeStatus === 'kit_entregue') {
       const { data: { user } } = await supabase.auth.getUser()
-      const { data: perfil } = await supabase.from('perfis').select('nome').eq('id', user?.id ?? '').single()
+      const { data: perfil } = await supabase.from('perfis').select('nome, email').eq('id', user?.id ?? '').single()
       try {
-        await fetch('/api/telegram-kit-entregue', {
+        await fetch('/api/notificar-kit-entregue', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             record: {
               representante_nome: perfil?.nome ?? amostraAtual?.perfis?.nome ?? '—',
+              representante_email: perfil?.email,
               cliente: amostraAtual?.cliente,
               cidade_uf: amostraAtual?.cidade_uf,
               kit: amostraAtual?.kit,
@@ -264,7 +265,7 @@ export default function AmostrasPage() {
           }),
         })
       } catch (err) {
-        console.error('Telegram kit entregue error:', err)
+        console.error('Erro ao notificar via WhatsApp:', err)
       }
     }
 
