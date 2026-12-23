@@ -4,16 +4,24 @@ interface StatCardProps {
   sub?: string
   icon?: string
   accent?: boolean
+  tone?: 'green' | 'red' | 'neutral'
 }
 
-export default function StatCard({ label, value, sub, icon, accent }: StatCardProps) {
+const toneAccent = {
+  green: 'before:bg-mm-gold',
+  red: 'before:bg-mm-red',
+  neutral: 'before:bg-mm-border',
+}
+
+export default function StatCard({ label, value, sub, icon, accent, tone }: StatCardProps) {
+  const resolvedTone = tone ?? (accent ? 'green' : 'neutral')
   return (
-    <div className={`mm-card ${accent ? 'border-l-4 border-l-mm-gold' : ''}`}>
+    <div className={`mm-card ${toneAccent[resolvedTone]}`}>
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-xs text-mm-text/50 font-medium mb-1">{label}</p>
-          <p className="text-2xl font-semibold text-mm-gold-dk">{value}</p>
-          {sub && <p className="text-xs text-mm-text/40 mt-0.5">{sub}</p>}
+          <p className="text-xs text-mm-text/60 font-semibold uppercase tracking-wide mb-1.5">{label}</p>
+          <p className="font-serif text-3xl font-semibold text-mm-text leading-none">{value}</p>
+          {sub && <p className="text-xs text-mm-text/50 mt-2">{sub}</p>}
         </div>
         {icon && <span className="text-2xl opacity-70">{icon}</span>}
       </div>

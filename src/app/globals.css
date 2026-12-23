@@ -8,14 +8,30 @@
 }
 
 @layer components {
+  /* Cartão padrão: borda esquerda colorida + "perfuração" tracejada,
+     lembrando um ticket/comanda — remete às requisições de amostra. */
   .mm-card {
-    @apply bg-white border border-mm-border rounded-xl p-5;
+    @apply relative bg-white border border-mm-border rounded-2xl p-5 pl-7 overflow-hidden;
   }
+  .mm-card::before {
+    content: '';
+    @apply absolute left-0 top-0 bottom-0 w-[6px] bg-mm-gold;
+  }
+  .mm-card::after {
+    content: '';
+    @apply absolute top-3 bottom-3 border-l-2 border-dashed border-mm-border;
+    left: 13px;
+  }
+  .mm-card.border-l-mm-red::before,
+  .mm-card .border-mm-red::before {
+    @apply bg-mm-red;
+  }
+
   .mm-btn-primary {
-    @apply bg-mm-gold hover:bg-mm-gold-dk text-white font-medium px-5 py-2.5 rounded-lg transition-colors;
+    @apply bg-mm-gold hover:bg-mm-gold-dk text-white font-semibold px-5 py-2.5 rounded-xl transition-colors;
   }
   .mm-btn-secondary {
-    @apply border border-mm-border bg-white hover:bg-mm-bg1 text-mm-text font-medium px-5 py-2.5 rounded-lg transition-colors;
+    @apply border border-mm-border bg-white hover:bg-mm-bg1 text-mm-text font-semibold px-5 py-2.5 rounded-xl transition-colors;
   }
   .mm-input {
     @apply w-full border border-mm-border rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-mm-gold/40 focus:border-mm-gold transition-colors;
@@ -25,5 +41,11 @@
   }
   .mm-section-title {
     @apply text-xs font-semibold tracking-widest text-mm-gold-dk uppercase mb-3 pb-2 border-b border-mm-border;
+  }
+  .mm-eyebrow {
+    @apply text-xs font-bold tracking-widest text-mm-gold-dk uppercase;
+  }
+  .mm-page-title {
+    @apply font-serif font-semibold text-mm-text tracking-tight;
   }
 }

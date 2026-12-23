@@ -45,7 +45,7 @@ export default function LoginPage() {
             alt="Mamma Mia Alimentos"
             className="w-64 max-w-full h-auto object-contain mb-4"
           />
-          <h1 className="text-2xl font-semibold text-mm-text">Mamma Rota Inteligente</h1>
+          <h1 className="mm-page-title text-3xl">Mamma Rota Inteligente</h1>
           <p className="text-sm text-mm-text/60 mt-1">Gestão Comercial Externa</p>
         </div>
 

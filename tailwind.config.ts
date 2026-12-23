@@ -15,16 +15,19 @@ const config: Config = {
         // valores de cor mudaram, do dourado antigo para o verde do logo novo.
         mm: {
           gold:      '#169A52', // verde do logo (cor de destaque/ação)
-          'gold-dk': '#0F7A40', // verde escuro (hover, textos de destaque)
-          'gold-lt': '#E3F3EA', // verde bem claro (fundo de itens ativos/badges)
-          text:      '#231F20', // preto/grafite do logo (era marrom antes)
-          bg1:       '#F5F1EC',
+          'gold-dk': '#0E7A40', // verde escuro (hover, textos de destaque)
+          'gold-lt': '#E6F4EC', // verde bem claro (fundo de itens ativos/badges)
+          text:      '#231F20', // preto/grafite do logo
+          red:       '#D03443', // vermelho do logo (alertas, negativo)
+          'red-lt':  '#FBEAEB', // vermelho bem claro (fundo de badges)
+          bg1:       '#F7F7F6',
           bg2:       '#FFFFFF',
-          border:    '#E0D8CF',
+          border:    '#E7E5E2',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-fraunces)', 'Georgia', 'serif'],
       },
     },
   },

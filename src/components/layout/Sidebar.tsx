@@ -52,14 +52,16 @@ export default function Sidebar({ perfil, nome }: SidebarProps) {
   )
 
   return (
-    <aside className="w-60 shrink-0 bg-white border-r border-mm-border flex flex-col h-screen sticky top-0">
+    <aside className="w-64 shrink-0 bg-mm-text flex flex-col h-screen sticky top-0">
       {/* Logo */}
-      <div className="px-5 py-5 border-b border-mm-border">
-        <img src="/logo.png" alt="Mamma Mia Alimentos" className="w-full h-auto object-contain" />
+      <div className="px-5 pt-6 pb-5 mx-4 mt-2 mb-2 border-b border-white/10">
+        <div className="bg-white rounded-xl p-3">
+          <img src="/logo.png" alt="Mamma Mia Alimentos" className="w-full h-auto object-contain" />
+        </div>
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 overflow-y-auto py-3 px-2">
+      <nav className="flex-1 overflow-y-auto py-2 px-3">
         {itensVisiveis.map(item => {
           if (item.external) {
             return (
@@ -68,11 +70,11 @@ export default function Sidebar({ perfil, nome }: SidebarProps) {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm mb-0.5 transition-colors text-mm-text/70 hover:bg-mm-bg1 hover:text-mm-text"
+                className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[14.5px] font-medium mb-0.5 transition-colors text-white/70 hover:bg-white/5 hover:text-white"
               >
                 <span className="text-base leading-none">{item.icon}</span>
                 {item.label}
-                <span className="ml-auto text-[10px] text-mm-text/40">↗</span>
+                <span className="ml-auto text-[10px] text-white/40">↗</span>
               </a>
             )
           }
@@ -82,29 +84,28 @@ export default function Sidebar({ perfil, nome }: SidebarProps) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm mb-0.5 transition-colors ${
+              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[14.5px] mb-0.5 transition-colors ${
                 ativo
-                  ? 'bg-mm-gold-lt text-mm-gold-dk font-medium'
-                  : 'text-mm-text/70 hover:bg-mm-bg1 hover:text-mm-text'
+                  ? 'bg-mm-gold text-white font-semibold'
+                  : 'text-white/70 font-medium hover:bg-white/5 hover:text-white'
               }`}
             >
               <span className="text-base leading-none">{item.icon}</span>
               {item.label}
-              {ativo && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-mm-gold" />}
             </Link>
           )
         })}
       </nav>
 
       {/* Usuário + sair */}
-      <div className="border-t border-mm-border px-4 py-4">
+      <div className="border-t border-white/10 px-4 py-4">
         <div className="mb-3">
-          <p className="text-xs font-medium text-mm-text truncate">{nome}</p>
-          <p className="text-[10px] text-mm-text/50 capitalize">{perfil}</p>
+          <p className="text-xs font-semibold text-white truncate">{nome}</p>
+          <p className="text-[10px] text-white/50 capitalize">{perfil}</p>
         </div>
         <button
           onClick={handleSair}
-          className="flex items-center gap-2 text-sm text-mm-text/60 hover:text-red-600 transition-colors w-full"
+          className="flex items-center gap-2 text-sm text-white/60 hover:text-mm-red transition-colors w-full"
         >
           <span>🚪</span> Sair
         </button>
